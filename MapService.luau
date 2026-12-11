@@ -248,15 +248,18 @@ local function buildPlot(parent: Folder, id: number, origin: CFrame): Plot
 	local shieldDoor = decoration(part(model, "ShieldDoor", V(11.6, height, 0.4), place(0, height / 2, 0), rgb(80, 200, 255), Enum.Material.ForceField))
 	shieldDoor.Transparency = 1
 
-	-- Goober-helyek: 4 oszlop x 5 sor, elölről hátrafelé
+	-- Goober-helyek: 3 oszlop x 6 sor, elölről hátrafelé.
+	-- A helyek száma a GameConfig legfelső bázisszintjéből jön (18).
 	local slots: { CFrame } = {}
 	local slotParts: { Part } = {}
-	local columns = { -12, -5, 5, 12 }
+	local columns = { -12, 0, 12 }
 	local startingSlots = GameConfig.BaseLevels[1].slots
+	local maxSlots = GameConfig.GetMaxSlots()
+	assert(maxSlots <= #columns * 6, "[Map] Túl sok bázishely: a bázis mérete nem elég nagy.")
 
-	for index = 1, settings.SlotsPerPlot do
+	for index = 1, maxSlots do
 		local x = columns[(index - 1) % #columns + 1]
-		local z = 19 + ((index - 1) // #columns) * 7
+		local z = 16 + ((index - 1) // #columns) * 6.3
 		local pad = part(model, "Slot" .. index, V(5.6, 0.4, 5.6), place(x, 0.4, z), rgb(245, 245, 250))
 		pad:SetAttribute("SlotIndex", index)
 		if index > startingSlots then

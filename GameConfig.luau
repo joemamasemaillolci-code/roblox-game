@@ -91,9 +91,14 @@ GameConfig.Map = {
 	PlotGap = 8,
 	PlotFrontZ = 20, -- a szalag közepétől a bázis bejáratáig
 	WallHeight = 12,
-	SlotsPerPlot = 20,
 	ShowGooberHall = true, -- a 15 Goober kiállítása a térkép végén
 }
+
+-- A bázis helyeinek száma mindig a legfelső bázisszintből jön.
+-- Így a térkép és a fejlesztések nem csúszhatnak el egymástól.
+function GameConfig.GetMaxSlots(): number
+	return GameConfig.BaseLevels[#GameConfig.BaseLevels].slots
+end
 
 local SUFFIXES = { "", "K", "M", "B", "T", "Qa", "Qi" }
 
