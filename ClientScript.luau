@@ -48,6 +48,18 @@ cashLabel.TextXAlignment = Enum.TextXAlignment.Left
 cashLabel.Text = "$0"
 cashLabel.Parent = gui
 
+local baseLabel = Instance.new("TextLabel")
+baseLabel.Name = "BaseInfo"
+baseLabel.Position = UDim2.fromOffset(20, 80)
+baseLabel.Size = UDim2.fromOffset(300, 30)
+baseLabel.BackgroundTransparency = 1
+baseLabel.Font = Enum.Font.FredokaOne
+baseLabel.TextScaled = true
+baseLabel.TextColor3 = Color3.fromRGB(255, 245, 160)
+baseLabel.TextXAlignment = Enum.TextXAlignment.Left
+baseLabel.Text = ""
+baseLabel.Parent = gui
+
 local hint = Instance.new("TextLabel")
 hint.Name = "Hint"
 hint.AnchorPoint = Vector2.new(0.5, 1)
@@ -58,7 +70,7 @@ hint.Font = Enum.Font.FredokaOne
 hint.TextScaled = true
 hint.TextColor3 = Color3.new(1, 1, 1)
 hint.TextStrokeTransparency = 0.4
-hint.Text = "Click a Goober on the belt to buy it"
+hint.Text = "Buy Goobers on the belt. Upgrade your base at the UPGRADES board."
 hint.Parent = gui
 
 local notice = Instance.new("TextLabel")
@@ -102,8 +114,24 @@ local function refreshCash()
 	cashLabel.Text = "$" .. GameConfig.FormatNumber(value)
 end
 
+local function refreshBase()
+	local level = player:GetAttribute("BaseLevel")
+	if typeof(level) ~= "number" then
+		baseLabel.Text = ""
+		return
+	end
+
+	local slots = player:GetAttribute("BaseSlots") or 0
+	local used = player:GetAttribute("BaseUsed") or 0
+	baseLabel.Text = `BASE LVL {level} · {used}/{slots} SLOTS`
+end
+
 refreshCash()
+refreshBase()
 player:GetAttributeChangedSignal("Cash"):Connect(refreshCash)
+player:GetAttributeChangedSignal("BaseLevel"):Connect(refreshBase)
+player:GetAttributeChangedSignal("BaseSlots"):Connect(refreshBase)
+player:GetAttributeChangedSignal("BaseUsed"):Connect(refreshBase)
 
 notifyEvent.OnClientEvent:Connect(function(payload)
 	if type(payload) == "string" then

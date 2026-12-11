@@ -35,6 +35,7 @@ export type SavedGoober = {
 export type PlayerData = {
 	version: number,
 	cash: number,
+	baseLevel: number,
 	goobers: { SavedGoober },
 }
 
@@ -56,6 +57,7 @@ local function defaultData(): PlayerData
 	return {
 		version = SETTINGS.Version,
 		cash = GameConfig.StartingCash,
+		baseLevel = 1,
 		goobers = {},
 	}
 end
@@ -71,6 +73,11 @@ local function sanitize(raw: any): PlayerData
 	local cash = raw.cash
 	if type(cash) == "number" and cash == cash and cash >= 0 then
 		data.cash = math.min(math.floor(cash), 1e15)
+	end
+
+	local level = raw.baseLevel
+	if type(level) == "number" and level == level then
+		data.baseLevel = math.clamp(math.floor(level), 1, #GameConfig.BaseLevels)
 	end
 
 	local saved = raw.goobers

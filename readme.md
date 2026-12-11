@@ -83,6 +83,30 @@ Fontos:
 5. Vásárolj addig, míg el nem fogy a pénz: "Not enough cash" üzenet jön.
 6. Töltsd meg a 10 helyet: "Your base is full" üzenet jön.
 
+### Bázis fejlesztés tesztelése
+
+A bázis szintjei és árai a `GameConfig.BaseLevels` táblában vannak:
+
+| Szint | Helyek | Ár |
+|---|---|---|
+| 1 | 10 | ingyen |
+| 2 | 12 | $5K |
+| 3 | 14 | $50K |
+| 4 | 16 | $500K |
+| 5 | 18 | $5M |
+
+Teszt (kevés pénzzel nem lehet fejleszteni):
+
+1. Szerkesztő módban nyisd meg a `GameConfig` fájlt, és állítsd át: `GameConfig.StartingCash = 100000`.
+2. Play teszt: a bal felső sarokban `$100K` van.
+3. Sétálj a saját bázisod `UPGRADES` táblájához. Megjelenik a prompt: `Level 1 -> 2 | $5K`.
+4. Tartsd nyomva az `E` gombot. A pénz csökken, a szürke helyek fehérré válnak, a névtábla alatt ez lesz: `LVL 2 · 12 SLOTS · NEXT $50K`.
+5. Távolról ne tudd fejleszteni: „Walk to your UPGRADES board and try again.”
+6. Ha nincs elég pénz: „Not enough cash. You need $X.”
+7. A legfelső szinten a prompt kikapcsol: `Max level`.
+8. A szint mentődik: Stop, majd új Play teszt, és a szint ugyanaz.
+9. A teszt után állítsd vissza: `GameConfig.StartingCash = 150`.
+
 ### Mentés tesztelése
 
 A DataStore csak akkor működik, ha:
